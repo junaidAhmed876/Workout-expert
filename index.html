@@ -3,15 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Workout Expert</title>
+  <title>Workout Expert — Personalized Training &amp; Nutrition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>Workout Expert</h1>
-  <p>Coming soon...</p>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="hero">
+    <img src="images/hero-gym.jpg" alt="Modern dark gym interior" class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <span class="hero-badge">PERSONALIZED FITNESS ENGINE</span>
+      <h1>Workout Expert</h1>
+      <p>Build your custom weekly split, explore exercises step-by-step by day or muscle group, and dial in your daily macros.</p>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="card setup-card" id="setup-section">
+      <div class="section-header">
+        <div>
+          <span class="step-pill">STEP 01</span>
+          <h2>Your Body &amp; Goal</h2>
+          <p class="section-sub">Enter your details to generate your tailored workout split and nutrition targets.</p>
+        </div>
+        <button type="button" class="btn-ghost hidden" id="toggle-form-btn">Edit Details</button>
+      </div>
+
+      <form id="workout-form" class="form-grid">
+        <div class="field">
+          <label for="height">Height (cm)</label>
+          <input type="number" id="height" min="100" max="250" placeholder="e.g. 175" required>
+        </div>
+
+        <div class="field">
+          <label for="weight">Weight (kg)</label>
+          <input type="number" id="weight" min="30" max="300" placeholder="e.g. 70" required>
+        </div>
+
+        <div class="field">
+          <label for="age">Age (years)</label>
+          <input type="number" id="age" min="16" max="80" placeholder="e.g. 25" required>
+        </div>
+
+        <div class="field">
+          <label for="gender">Gender</label>
+          <select id="gender" required>
+            <option value="">Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="goal">Your Goal</label>
+          <select id="goal" required>
+            <option value="">Select</option>
+            <option value="lose">Lose fat</option>
+            <option value="maintain">Stay fit / maintain weight</option>
+            <option value="gain">Build muscle / gain weight</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="diet">Food Preference</label>
+          <select id="diet" required>
+            <option value="">Select</option>
+            <option value="veg">Vegetarian</option>
+            <option value="nonveg">Non-vegetarian</option>
+          </select>
+        </div>
+
+        <div class="field field-full">
+          <label for="days">Workout Days Per Week</label>
+          <select id="days" required>
+            <option value="">Select days</option>
+            <option value="4">4 days / week (Upper / Lower)</option>
+            <option value="5">5 days / week (Push / Pull / Legs + Upper / Lower)</option>
+            <option value="6">6 days / week (Push / Pull / Legs x2)</option>
+          </select>
+        </div>
+
+        <div class="field field-full">
+          <button type="submit" class="btn-primary">
+            <span>Generate My Plan</span>
+            <span class="btn-arrow">&rarr;</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <div id="result" class="hidden"></div>
+  </main>
+
+  <footer class="footer container">
+    <p>Workout Expert &middot; General fitness guidance, not medical advice. Consult a doctor before starting any new program.</p>
+  </footer>
 
   <script src="js/exercises.js"></script>
   <script src="js/routines.js"></script>
+  <script src="js/diet.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
